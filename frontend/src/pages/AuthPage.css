@@ -271,7 +271,10 @@
   font-size: 14.5px;
 }
 
-.auth-field input:focus { box-shadow: none; background: transparent; }
+/* The wrapper's :focus-within ring is the focus indicator; drop the global
+   :focus-visible outline so the input doesn't draw a second box inside it. */
+.auth-field input:focus,
+.auth-field input:focus-visible { outline: none; box-shadow: none; background: transparent; }
 
 .auth-code {
   font-family: var(--font-mono);
