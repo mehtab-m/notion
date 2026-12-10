@@ -8,8 +8,6 @@ const path = require('path');
 const prisma = require('./lib/prisma');
 
 const authRouter = require('./routes/auth');
-const stripeRouter = require('./routes/stripe');
-const { handleStripeWebhook } = require('./services/stripeWebhook');
 const { authMiddleware } = require('./middleware/auth');
 const { notFound, errorHandler, asyncHandler } = require('./middleware/errors');
 const { apiLimiter } = require('./middleware/rateLimit');
@@ -63,7 +61,8 @@ const ALLOWED_ORIGINS = [
   'http://localhost:4173',
   'https://sortlife.com',
   'https://www.sortlife.com',
-  process.env.FRONTEND_URL?.replace(/\/$/, ''),
+  // FRONTEND_URL may hold several origins, comma-separated.
+  ...(process.env.FRONTEND_URL || '').split(',').map((u) => u.trim().replace(/\/$/, '')),
 ].filter(Boolean);
 
 app.use(
@@ -81,19 +80,6 @@ app.use(
 
 /* ─── Payload handling ──────────────────────────────────── */
 app.use(compression());
-
-/*
- * Stripe webhook MUST receive the raw request body.
- *
- * This route is intentionally before express.json().
- * It is also intentionally outside authMiddleware because
- * Stripe cannot send our application's JWT.
- */
-app.post(
-  '/api/stripe/webhook',
-  express.raw({ type: 'application/json' }),
-  handleStripeWebhook
-);
 
 // Note bodies embed base64 images, so the ceiling has to be generous â€”
 // but 50mb of JSON per request was an easy way to exhaust memory.
@@ -129,7 +115,6 @@ app.get(
 app.use('/api/auth', authRouter);
 
 app.use('/api', authMiddleware, apiLimiter);
-app.use('/api/stripe', stripeRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/search', searchRouter);
 app.use('/api/projects', projectsRouter);

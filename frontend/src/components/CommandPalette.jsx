@@ -31,7 +31,7 @@ const PAGES = [
   { label: 'Tables', to: '/tables', icon: TableIcon, keywords: 'spreadsheet data grid' },
   { label: 'Archive', to: '/archive', icon: Archive, keywords: 'trash deleted restore starred' },
   { label: 'Settings', to: '/settings', icon: Settings, keywords: 'account theme profile password appearance' },
-  { label: 'Plans', to: '/upgrade', icon: Crown, keywords: 'platinum premium pricing themes upgrade' },
+  { label: 'Plans', to: '/upgrade', icon: Crown, keywords: 'platinum premium themes upgrade' },
   { label: 'Admin', to: '/admin', icon: Shield, keywords: 'users analytics product', admin: true },
 ];
 

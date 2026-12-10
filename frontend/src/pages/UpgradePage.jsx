@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   Check,
   Crown,
@@ -92,21 +92,16 @@ const PLANS = [
   {
     id: 'common',
     name: 'Common',
-    price: 'Free',
     note: 'Everything you need to stay sorted.',
   },
   {
     id: 'premium',
     name: 'Premium',
-    monthly: '$5',
-    yearly: '$50',
     note: 'More collaboration and productivity features.',
   },
   {
     id: 'platinum',
     name: 'Platinum',
-    monthly: '$10',
-    yearly: '$100',
     note: 'The complete SortLife experience with every theme.',
     highlight: true,
   },
@@ -143,16 +138,6 @@ function Cell({ value }) {
 export default function UpgradePage() {
   const { user, plan } = useAuth();
   const { setTheme, canUse } = useTheme();
-  const navigate = useNavigate();
-
-  const handleSubscribe = (selectedPlan, billing) => {
-    navigate('/stripe-payment', {
-      state: {
-        plan: selectedPlan,
-        billing,
-      },
-    });
-  };
 
   return (
     <div className="upgrade-page page-enter">
@@ -166,12 +151,12 @@ export default function UpgradePage() {
         </span>
 
         <h1>
-          Choose the SortLife plan that fits you.
+          SortLife plans
         </h1>
 
         <p>
-          Start with Common for free, or unlock Premium and
-          Platinum with a secure Stripe subscription.
+          See what Common, Premium and Platinum each
+          include, and which one you are on.
         </p>
 
         <div className="upgrade-hero-badges">
@@ -216,10 +201,6 @@ export default function UpgradePage() {
         >
           <div className="upgrade-plan-card-header">
             <h2>Common</h2>
-
-            <span className="upgrade-price">
-              Free
-            </span>
           </div>
 
           <p>
@@ -253,51 +234,10 @@ export default function UpgradePage() {
             )}
           </div>
 
-          <div className="upgrade-price">
-            <strong>$5</strong>
-            <span>/ month</span>
-          </div>
-
-          <div className="upgrade-yearly-price">
-            or $50 / year
-          </div>
-
           <p>
-            Unlock collaboration and additional
+            Collaboration and additional
             productivity features.
           </p>
-
-          {plan !== 'premium' && plan !== 'platinum' ? (
-            <div className="upgrade-card-actions">
-
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() =>
-                  handleSubscribe(
-                    'premium',
-                    'monthly'
-                  )
-                }
-              >
-                Subscribe $5/month
-              </button>
-
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() =>
-                  handleSubscribe(
-                    'premium',
-                    'yearly'
-                  )
-                }
-              >
-                Subscribe $50/year
-              </button>
-
-            </div>
-          ) : null}
 
         </article>
 
@@ -326,51 +266,10 @@ export default function UpgradePage() {
 
           </div>
 
-          <div className="upgrade-price">
-            <strong>$10</strong>
-            <span>/ month</span>
-          </div>
-
-          <div className="upgrade-yearly-price">
-            or $100 / year
-          </div>
-
           <p>
-            Get the complete SortLife experience,
+            The complete SortLife experience,
             including all themes and premium features.
           </p>
-
-          {plan !== 'platinum' && (
-            <div className="upgrade-card-actions">
-
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() =>
-                  handleSubscribe(
-                    'platinum',
-                    'monthly'
-                  )
-                }
-              >
-                Subscribe $10/month
-              </button>
-
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() =>
-                  handleSubscribe(
-                    'platinum',
-                    'yearly'
-                  )
-                }
-              >
-                Subscribe $100/year
-              </button>
-
-            </div>
-          )}
 
         </article>
 
@@ -608,16 +507,6 @@ export default function UpgradePage() {
 
                     </span>
 
-                    <span className="matrix-plan-price">
-
-                      {p.id === 'common'
-                        ? 'Free'
-                        : p.id === 'premium'
-                          ? '$5/mo · $50/yr'
-                          : '$10/mo · $100/yr'}
-
-                    </span>
-
                     {plan === p.id && (
                       <span className="matrix-plan-current">
                         Current
@@ -716,88 +605,25 @@ export default function UpgradePage() {
             </Link>
           </>
 
-        ) : plan === 'premium' ? (
-
-          <>
-            <h2>
-              Ready for Platinum?
-            </h2>
-
-            <p>
-              Upgrade to Platinum to unlock
-              every theme and the complete
-              customization experience.
-            </p>
-
-            <div className="upgrade-cta-actions">
-
-              <button
-                type="button"
-                className="btn btn-primary btn-lg"
-                onClick={() =>
-                  handleSubscribe(
-                    'platinum',
-                    'monthly'
-                  )
-                }
-              >
-                <Crown size={16} />
-                Upgrade to Platinum
-              </button>
-
-              <Link
-                to="/settings#appearance"
-                className="btn btn-secondary btn-lg"
-              >
-                See my current themes
-              </Link>
-
-            </div>
-          </>
-
         ) : (
 
           <>
             <h2>
-              Unlock more with Premium or Platinum.
+              Make SortLife yours.
             </h2>
 
             <p>
-              Choose monthly or yearly billing.
-              Payments are securely processed by
-              Stripe.
+              Pick a theme and tune density and
+              font size in appearance settings.
             </p>
 
-            <div className="upgrade-cta-actions">
-
-              <button
-                type="button"
-                className="btn btn-primary btn-lg"
-                onClick={() =>
-                  handleSubscribe(
-                    'premium',
-                    'monthly'
-                  )
-                }
-              >
-                Subscribe Premium
-              </button>
-
-              <button
-                type="button"
-                className="btn btn-secondary btn-lg"
-                onClick={() =>
-                  handleSubscribe(
-                    'platinum',
-                    'monthly'
-                  )
-                }
-              >
-                <Crown size={16} />
-                Subscribe Platinum
-              </button>
-
-            </div>
+            <Link
+              to="/settings#appearance"
+              className="btn btn-primary btn-lg"
+            >
+              <Palette size={16} />
+              Open appearance settings
+            </Link>
           </>
 
         )}
