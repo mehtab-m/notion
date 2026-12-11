@@ -1,0 +1,28 @@
+# Render Blueprint for the SortLife API (backend/).
+# Values marked `sync: false` are entered in the Render dashboard, never here.
+services:
+  - type: web
+    name: sortlife-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Required: the server exits at boot without these two.
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      # Web app origin(s) allowed by CORS, comma-separated; the first is used in email links.
+      - key: FRONTEND_URL
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_FROM_EMAIL
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false

@@ -82,7 +82,8 @@ async function sendVerificationEmail(to, name, code) {
 }
 
 async function sendProjectInviteEmail(to, inviterName, projectTitle, projectId) {
-  const frontend = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+  // FRONTEND_URL may list several origins for CORS; links use the first.
+  const frontend = (process.env.FRONTEND_URL || 'http://localhost:5173').split(',')[0].trim().replace(/\/$/, '');
   const link = `${frontend}/projects/${projectId}?invite=pending`;
   return sendEmail({
     to,
@@ -100,7 +101,8 @@ async function sendProjectInviteEmail(to, inviterName, projectTitle, projectId) 
 }
 
 async function sendInactiveFollowupEmail(to, name) {
-  const frontend = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+  // FRONTEND_URL may list several origins for CORS; links use the first.
+  const frontend = (process.env.FRONTEND_URL || 'http://localhost:5173').split(',')[0].trim().replace(/\/$/, '');
   return sendEmail({
     to,
     subject: 'We miss you on SortLife',

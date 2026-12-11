@@ -193,7 +193,8 @@ async function buildWeeklySummary(userId) {
 }
 
 function digestHtml(name, s) {
-  const frontend = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+  // FRONTEND_URL may list several origins for CORS; links use the first.
+  const frontend = (process.env.FRONTEND_URL || 'http://localhost:5173').split(',')[0].trim().replace(/\/$/, '');
   const stat = (value, label) => `
     <td style="padding:12px;text-align:center;background:#f5f5ff;border-radius:10px">
       <div style="font-size:22px;font-weight:800;color:#4F46E5">${value}</div>
